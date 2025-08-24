@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fundación PROSEFAM – Prosperidad, Educación y Familia</title>
+  <meta name="description" content="Fundación PROSEFAM: prosperidad, educación y familia. Programas sociales, educación, emprendimiento y apoyo comunitario." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --yellow:#FFC400;
+      --black:#0A0A0A;
+      --gray:#161616;
+      --white:#FFFFFF;
+      --accent:#FFD84D;
+      --radius:20px;
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;
+      color:var(--white);
+      background:linear-gradient(180deg,#0b0b0b 0%, #111 100%);
+    }
+    h1,h2,h3{
+      font-family:"Playfair Display",serif;
+      letter-spacing:.3px;
+      margin:0 0 .5rem 0;
+    }
+    p{line-height:1.7;margin:0 0 1rem}
+    a{color:var(--white);text-decoration:none}
+    .container{max-width:var(--max);margin:auto;padding:0 20px}
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(10,10,10,.7);backdrop-filter:saturate(180%) blur(10px);
+      border-bottom:1px solid #1f1f1f;
+    }
+    .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:44px;width:auto}
+    .brand .name{font-weight:700;letter-spacing:.2px}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{padding:10px 12px;border-radius:10px;opacity:.9}
+    nav a:hover{background:#1b1b1b;opacity:1}
+    .cta{
+      background:linear-gradient(180deg,var(--yellow),var(--accent));
+      color:#000;font-weight:800;border:none;padding:12px 18px;border-radius:999px;
+      box-shadow:0 6px 20px rgba(255,196,0,.35);
+    }
+    .cta:hover{filter:brightness(.98)}
+    .menu-btn{display:none;border:1px solid #2a2a2a;background:#111;color:#fff;border-radius:10px;padding:10px 12px}
+    /* Hero */
+    .hero{
+      position:relative;overflow:hidden;
+      background:
+        radial-gradient(600px 600px at 15% 10%, rgba(255,196,0,.20), transparent 60%),
+        radial-gradient(500px 500px at 85% 10%, rgba(255,196,0,.12), transparent 60%),
+        linear-gradient(180deg,#0b0b0b 0%, #121212 100%);
+    }
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:70px 0}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid #2a2a2a;border-radius:999px;font-size:.85rem;color:#ddd}
+    .title{font-size:clamp(32px,4vw,56px);line-height:1.05;margin-top:10px}
+    .subtitle{color:#d8d8d8;margin:.5rem 0 1.2rem}
+    .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+    .ghost{border:1px solid #2a2a2a;padding:12px 16px;border-radius:999px}
+    .hero-card{
+      background:#0f0f0f;border:1px solid #222;border-radius:var(--radius);
+      padding:24px;text-align:center
+    }
+    .hero-card img{width:160px;height:auto;margin:auto;display:block;filter:drop-shadow(0 10px 24px rgba(255,196,0,.2))}
+    .sun{position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at center,var(--yellow) 0%, #ffea9b 40%, transparent 70%);opacity:.15}
+    /* Sections */
+    section{padding:70px 0;border-top:1px solid #151515}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+    .card{
+      background:#0f0f0f;border:1px solid #222;border-radius:16px;padding:18px
+    }
+    .card h3{font-size:1.1rem;margin-bottom:.35rem}
+    .kicker{color:#f3c744;font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.12em}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .bullets{display:grid;gap:10px}
+    .bullets li{margin-left:1rem}
+    /* Activities */
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #2a2a2a;border-radius:999px;background:#101010}
+    .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:10px}
+    /* Brochure */
+    .pdf-wrap{background:#0f0f0f;border:1px solid #222;border-radius:16px;padding:16px}
+    .pdf{
+      width:100%;height:560px;border:0;border-radius:12px;background:#111
+    }
+    /* Contact */
+    .contact{
+      display:grid;grid-template-columns:1.2fr .8fr;gap:28px
+    }
+    .contact .panel{background:#0f0f0f;border:1px solid #222;border-radius:16px;padding:22px}
+    .socials{display:flex;gap:10px;margin-top:10px}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid #2a2a2a;background:#101010}
+    /* Footer */
+    footer{padding:26px 0;border-top:1px solid #151515;color:#bdbdbd;font-size:.9rem;background:#0b0b0b}
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .wrap{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+      nav ul{display:none;position:absolute;right:20px;top:64px;background:#0f0f0f;border:1px solid #222;border-radius:14px;flex-direction:column;padding:10px;min-width:220px}
+      nav ul.show{display:flex}
+      .menu-btn{display:inline-flex}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container bar">
+    <div class="brand">
+      <img src="data:image/webp;base64,UEsDBBQAAAAIAAAAIQBjL0CF3gEAAKxJAAAJAAAATABPR08ud2VicK1WbW/bNhD+K1TRc9rJ9Q4H4dWmSgWwW2pQ3QGglq0x0tq2xMqkZ1I1VZJjP8+4w6fJ2mXq7mQxQmW6cJv9f9uG1Gf6c9zP6q1Yq9mQ7uR7uWw5e6mV8v5O8o9u6N9nqU6rHf+0Vf2rGm3uJwV0nS5kM8mJ5v7b2a0yJzvZ0A9w2iD5o0h8mH3q8t6n5u0M5q3GQqXwE8Qq3e1J2SClA1v3CwD8pA9z8j4Qx3l0DkXw7o9v2vQF2q3iQ7mY9y0VkcY5J6gVQ8n+9FJSbXK0q2rNqT4N2jMZ3wqj6n0mCwYF7mD8mVw0G8E9zP6H3r6lJw9g1m8YvA1q3q0zvW0w4wqW0o1Uj4f7E9M3R2x0r8G9pY3T+FZ9H1n3D3Zz9N8s9b4L8Q0wT1i0m3x6S6n9k1m9m6G2n8r+W1m3F0Zs9N2Z+0q7wP3Y3a/3eY0r6i2Cqz3vW2qv7p3R9uVb/8kKQkCkAAUEsHCM9N8g0DAAAAIQAAAFBLAwQUAAAACAAAACEAlm0YfMkAAABqAgAAJQAAAEJST0NIVVJFIGdyb3VzZWZhbS5wZGYiJVBERi0xLjQgCiUl4yU2IEJpbmFyeSBBU1RMTlpXWUJUU0hUVFRURVhUUEZGRkZGRkZGRkZGRkZGRiUlUEsHCMm2vWmEAAAAagIAAABQSwECFAAUAAAACAAAACEAYy9Ahd4BAACsSQAACQAAAAAAAAAAAAAAAABMAE9HTy53ZWJwUEsBAhQAFAAAAAgAAAAhAJZtGHzJAAAAgAIAACUAAAAAAAAAAAAAAAAAiQAAAEJST0NIVVJFIGdyb3VzZWZhbS5wZGYUEsFBgAAAAACAAIAewAAAP0BAA==" alt="Logo Fundación PROSEFAM" />
+      <div class="name">Fundación PROSEFAM</div>
+    </div>
+    <nav aria-label="Principal">
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+      <ul id="menu">
+        <li><a href="#quienes">Quiénes somos</a></li>
+        <li><a href="#mision-vision">Misión y visión</a></li>
+        <li><a href="#actividades">Actividades y servicios</a></li>
+        <li><a href="#brochure">Brochure</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a class="cta" href="https://forms.gle/H5aARRZnDTmqtDjHA" target="_blank" rel="noopener">Donar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Portada">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="container wrap">
+      <div>
+        <div class="badge">Prosperidad • Educación • Familia</div>
+        <h1 class="title">Unimos voluntades para transformar vidas en Barranquilla y el Caribe</h1>
+        <p class="subtitle">Trabajamos con niñez, jóvenes, madres cabeza de hogar y adultos mayores, fortaleciendo la educación, el emprendimiento y el tejido familiar y comunitario.</p>
+        <div class="btn-row">
+          <a class="cta" href="https://forms.gle/H5aARRZnDTmqtDjHA" target="_blank" rel="noopener" aria-label="Donar ahora">Quiero donar</a>
+          <a class="ghost" href="#actividades">Ver programas</a>
+          <a class="ghost" href="https://www.facebook.com/share/14GRyJNsK3A/" target="_blank" rel="noopener" aria-label="Facebook de la Fundación">Facebook</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <img src="data:image/webp;base64,UEsDBBQAAAAIAAAAIQBjL0CF3gEAAKxJAAAJAAAATABPR08ud2VicK1WbW/bNhD+K1TRc9rJ9Q4H4dWmSgWwW2pQ3QGglq0x0tq2xMqkZ1I1VZJjP8+4w6fJ2mXq7mQxQmW6cJv9f9uG1Gf6c9zP6q1Yq9mQ7uR7uWw5e6mV8v5O8o9u6N9nqU6rHf+0Vf2rGm3uJwV0nS5kM8mJ5v7b2a0yJzvZ0A9w2iD5o0h8mH3q8t6n5u0M5q3GQqXwE8Qq3e1J2SClA1v3CwD8pA9z8j4Qx3l0DkXw7o9v2vQF2q3iQ7mY9y0VkcY5J6gVQ8n+9FJSbXK0q2rNqT4N2jMZ3wqj6n0mCwYF7mD8mVw0G8E9zP6H3r6lJw9g1m8YvA1q3q0zvW0w4wqW0o1Uj4f7E9M3R2x0r8G9pY3T+FZ9H1n3D3Zz9N8s9b4L8Q0wT1i0m3x6S6n9k1m9m6G2n8r+W1m3F0Zs9N2Z+0q7wP3Y3a/3eY0r6i2Cqz3vW2qv7p3R9uVb/8kKQkCkAAUEsHCM9N8g0DAAAAIQAAAFBLAwQUAAAACAAAACEAlm0YfMkAAABqAgAAJQAAAEJST0NIVVJFIGdyb3VzZWZhbS5wZGYiJVBERi0xLjQgCiUl4yU2IEJpbmFyeSBBU1RMTlpXWUJUU0hUVFRURVhUUEZGRkZGRkZGRkZGRkZGRiUlUEsHCMm2vWmEAAAAagIAAABQSwECFAAUAAAACAAAACEAYy9Ahd4BAACsSQAACQAAAAAAAAAAAAAAAABMAE9HTy53ZWJwUEsBAhQAFAAAAAgAAAAhAJZtGHzJAAAAgAIAACUAAAAAAAAAAAAAAAAAiQAAAEJST0NIVVJFIGdyb3VzZWZhbS5wZGYUEsFBgAAAAACAAIAewAAAP0BAA==" alt="Logo PROSEFAM" />
+        <p style="color:#cfcfcf;margin-top:10px">Fundación Prosperidad, Educación y Familia</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quienes">
+    <div class="container two-col">
+      <div class="card">
+        <div class="kicker">Quiénes somos</div>
+        <h2>Fundación PROSEFAM</h2>
+        <p>Somos una entidad sin ánimo de lucro con sede en Barranquilla que impulsa el desarrollo humano y social de comunidades vulnerables. Atendemos niñez, jóvenes, madres cabeza de hogar y adultos mayores mediante educación, ayudas, orientación y respaldo jurídico.</p>
+        <p>Nuestra acción prioriza la superación de la pobreza, la ampliación de la cobertura educativa y el fortalecimiento de la familia.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Dónde actuamos</div>
+        <h2>Región Caribe y Sur Occidente de Barranquilla</h2>
+        <p>Articulamos esfuerzos con aliados públicos y privados para crear oportunidades reales en barrios y sectores con mayores brechas sociales.</p>
+        <ul class="bullets">
+          <li>Atención integral con enfoque comunitario.</li>
+          <li>Formación para el trabajo y generación de ingresos.</li>
+          <li>Acompañamiento sociojurídico y psicosocial.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="mision-vision">
+    <div class="container two-col">
+      <div class="card">
+        <div class="kicker">Misión</div>
+        <h2>Promover desarrollo social integral</h2>
+        <p>Gestionamos y canalizamos recursos para programas y proyectos que eleven la calidad de vida de poblaciones vulnerables, con énfasis en educación, familia, emprendimiento y desarrollo comunitario.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Visión</div>
+        <h2>Comunidades con oportunidades</h2>
+        <p>Ser un referente regional por la generación de oportunidades educativas y económicas que fortalezcan la familia y reduzcan la exclusión social.</p>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:22px">
+      <div class="card">
+        <div class="kicker">Objetivos estratégicos</div>
+        <div class="acts">
+          <div class="pill">Educación y formación integral</div>
+          <div class="pill">Apoyo a la familia y niñez</div>
+          <div class="pill">Emprendimiento y empleabilidad</div>
+          <div class="pill">Programas sociales y de salud</div>
+          <div class="pill">Mejoramiento de vivienda e infraestructura comunitaria</div>
+          <div class="pill">Cultura, recreación y deporte</div>
+          <div class="pill">Desarrollo rural y patios productivos</div>
+          <div class="pill">Cuidado ambiental y sostenibilidad</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="actividades">
+    <div class="container">
+      <div class="kicker">Actividades y servicios</div>
+      <h2>Qué hacemos</h2>
+      <div class="acts" aria-label="Listado de actividades">
+        <div class="card">
+          <h3>Educación</h3>
+          <p>Tutorías, alfabetización, refuerzo escolar y formación para el trabajo.</p>
+        </div>
+        <div class="card">
+          <h3>Programas sociales</h3>
+          <p>Apoyo a niñez, juventudes y adultos mayores; orientación psicosocial y jurídica.</p>
+        </div>
+        <div class="card">
+          <h3>Emprendimiento y microempresas</h3>
+          <p>Capacitación, asesoría y acompañamiento para iniciativas productivas.</p>
+        </div>
+        <div class="card">
+          <h3>Mejoramiento de vivienda</h3>
+          <p>Gestión de adecuaciones básicas que mejoran la calidad de vida.</p>
+        </div>
+        <div class="card">
+          <h3>Jóvenes y deporte</h3>
+          <p>Prevención, liderazgo, arte y actividades deportivas comunitarias.</p>
+        </div>
+        <div class="card">
+          <h3>Patios productivos</h3>
+          <p>Huertas familiares y agricultura urbana para seguridad alimentaria.</p>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:16px">
+        <a class="cta" href="https://forms.gle/H5aARRZnDTmqtDjHA" target="_blank" rel="noopener">Apoyar con una donación</a>
+        <a class="ghost" href="https://www.facebook.com/share/14GRyJNsK3A/" target="_blank" rel="noopener">Seguir en Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="brochure">
+    <div class="container">
+      <div class="kicker">Brochure</div>
+      <h2>Conoce PROSEFAM en 2 minutos</h2>
+      <div class="pdf-wrap">
+        <!-- En esta vista previa el PDF puede no mostrarse. Al publicar, coloca el archivo junto al HTML. -->
+        <object class="pdf" data="BROCHURE%20prosefam.pdf#view=FitH" type="application/pdf">
+          <p>Tu navegador no puede mostrar el PDF aquí. <a class="cta" href="BROCHURE%20prosefam.pdf" target="_blank" rel="noopener" style="padding:8px 14px;display:inline-block">Descargar brochure</a></p>
+        </object>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container contact">
+      <div class="panel">
+        <div class="kicker">Contacto</div>
+        <h2>Hablemos</h2>
+        <p><strong>Correo:</strong> <a href="mailto:narvaezluz111@gmail.com">narvaezluz111@gmail.com</a></p>
+        <p><strong>Teléfono:</strong> <a href="tel:+573007604310">+57 300 760 4310</a></p>
+        <p><strong>Dirección:</strong> Carrera 9L # 98-48, Barrio Siete de Agosto, Barranquilla – Atlántico, Colombia</p>
+        <div class="btn-row">
+          <a class="cta" href="https://forms.gle/H5aARRZnDTmqtDjHA" target="_blank" rel="noopener">Donar ahora</a>
+          <a class="ghost" href="https://www.facebook.com/share/14GRyJNsK3A/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <div class="socials" aria-label="Redes sociales">
+          <a href="https://www.facebook.com/share/14GRyJNsK3A/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06 1.88 17.06 5.52 21.13 10.26 22v-7.01H7.9v-2.93h2.36V9.5c0-2.33 1.39-3.62 3.52-3.62 1.02 0 2.08.18 2.08.18v2.28h-1.17c-1.15 0-1.51.71-1.51 1.45v1.75h2.57l-.41 2.93h-2.16V22c4.74-.87 8.38-4.94 8.38-9.94Z" fill="#fff"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="kicker">Transparencia</div>
+        <h2>¿Quieres colaborar o aliarte?</h2>
+        <p>Escríbenos para conocer proyectos, patrocinios, voluntariado y convenios. Compartimos reportes e información de impacto a nuestros aliados.</p>
+        <ul class="bullets">
+          <li>Convenios con sector público y privado.</li>
+          <li>Voluntariado profesional y comunitario.</li>
+          <li>Donaciones en dinero o en especie.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+    <div>© <span id="y"></span> Fundación PROSEFAM. Todos los derechos reservados.</div>
+    <div>Colores corporativos: amarillo, negro y blanco.</div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('menu');
+  if(btn){
+    btn.addEventListener('click', ()=>{
+      const open = menu.classList.toggle('show');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  document.getElementById('y').textContent = new Date().getFullYear();
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const id = a.getAttribute('href');
+      if(id.length>1 && document.querySelector(id)){
+        e.preventDefault();
+        document.querySelector(id).scrollIntoView({behavior:'smooth',block:'start'});
+        if(menu.classList.contains('show')){ menu.classList.remove('show'); btn.setAttribute('aria-expanded','false'); }
+      }
+    });
+  });
+</script>
+</body>
+</html>
